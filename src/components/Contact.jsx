@@ -26,38 +26,39 @@ export function Contact() {
 
   return (
     <section className="section contact" id="contact">
-      <div className="contact__aurora" aria-hidden="true" />
+      <div className="contact__grid-bg" aria-hidden="true" />
       <div className="container contact__inner">
-        <Reveal as="p" className="eyebrow eyebrow--onDark">Contact</Reveal>
+        <Reveal as="p" className="eyebrow">
+          <span className="idx">06</span>Contact
+        </Reveal>
         <Reveal as="h2" className="contact__title" delay={60}>
-          Let's build something
-          <br />
-          <span className="gradient-text gradient-text--dark">great together.</span>
+          Let's build something <span className="accent">great&nbsp;together.</span>
         </Reveal>
         <Reveal as="p" className="contact__lead" delay={120}>
           Open to Software Engineering, Flutter, and API Gateway roles. The fastest way to reach me is email.
         </Reveal>
 
         <Reveal className="contact__email" delay={180}>
-          <a className="btn btn--primary btn--lg" href={`mailto:${PROFILE.email}`}>
-            <Icon name="mail" size={18} /> {PROFILE.email}
+          <a className="contact__mail" href={`mailto:${PROFILE.email}`}>
+            <span>{PROFILE.email}</span>
+            <Icon name="arrowUpRight" size={28} stroke={1.6} />
           </a>
-          <button type="button" className="btn btn--glass btn--lg" onClick={copy} aria-live="polite">
-            <Icon name={copied ? "tick" : "copy"} size={18} /> {copied ? "Copied" : "Copy email"}
+          <button type="button" className="btn btn--ghost" onClick={copy} aria-live="polite">
+            <Icon name={copied ? "tick" : "copy"} size={16} /> {copied ? "Copied" : "Copy email"}
           </button>
         </Reveal>
 
-        <div className="channels">
+        <ul className="channels">
           {CHANNELS.map((c, i) => {
             const body = (
               <>
-                <span className="channel__icon"><Icon name={c.icon} size={20} /></span>
+                <span className="channel__icon"><Icon name={c.icon} size={18} /></span>
                 <span className="channel__label">{c.label}</span>
                 <span className="channel__value">{c.value}</span>
               </>
             );
             return (
-              <Reveal key={c.label} delay={220 + i * 60} className="channel-wrap">
+              <Reveal as="li" key={c.label} delay={220 + i * 60} className="channel-wrap">
                 {c.href ? (
                   <a className="channel" href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {body}
@@ -68,7 +69,7 @@ export function Contact() {
               </Reveal>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -85,8 +86,8 @@ export function Footer() {
           <a href={asset(PROFILE.cv)} download>Resume (PDF)</a>
         </nav>
         <div className="footer__bottom">
-          <p>Copyright © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-          <p>{PROFILE.location}</p>
+          <p>© {new Date().getFullYear()} {PROFILE.name}</p>
+          <p>Built with React &amp; Vite · {PROFILE.location}</p>
         </div>
       </div>
     </footer>

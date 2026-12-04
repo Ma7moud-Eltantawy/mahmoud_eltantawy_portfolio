@@ -5,6 +5,9 @@ import Reveal, { SectionHeader } from "./Reveal";
 import Icon from "./Icon";
 
 const CATEGORY_LABEL = Object.fromEntries(PROJECT_FILTERS.map((f) => [f.key, f.label]));
+const COUNTS = Object.fromEntries(
+  PROJECT_FILTERS.map((f) => [f.key, f.key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f.key).length])
+);
 
 const STORES = {
   play: { icon: "play", label: "Google Play" },
@@ -132,29 +135,28 @@ export default function Projects() {
   const [openId, setOpenId] = useState(null);
   const visible = PROJECTS.filter((p) => filter === "all" || p.category === filter);
   const open = PROJECTS.find((p) => p.id === openId);
-  const activeIndex = PROJECT_FILTERS.findIndex((f) => f.key === filter);
 
   return (
     <section className="section" id="projects">
       <div className="container">
         <SectionHeader
+          index="03"
           eyebrow="Projects"
           title="Work that's out in the world."
           lead="Production apps on Google Play and the App Store, gateway platforms, and QA programs, each built with the same care."
         />
 
-        <Reveal className="segmented" role="tablist" aria-label="Filter projects" style={{ "--idx": activeIndex, "--count": PROJECT_FILTERS.length }}>
-          <span className="segmented__thumb" aria-hidden="true" />
+        <Reveal className="segmented" role="group" aria-label="Filter projects">
           {PROJECT_FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
-              role="tab"
-              aria-selected={filter === f.key}
+              aria-pressed={filter === f.key}
               className={filter === f.key ? "is-active" : ""}
               onClick={() => setFilter(f.key)}
             >
               {f.label}
+              <span className="count">{COUNTS[f.key]}</span>
             </button>
           ))}
         </Reveal>
@@ -164,11 +166,12 @@ export default function Projects() {
             <Reveal key={p.id} className="project card" delay={(i % 2) * 90}>
               <button type="button" className="project__hit" onClick={() => setOpenId(p.id)} aria-label={`Learn more about ${p.title}`} />
               <div className="project__media">
-                <img src={asset(p.image)} alt="" loading="lazy" decoding="async" />
+                <img src={asset(p.image)} alt="" loading="lazy" decoding="async" width="1200" height="750" />
+                <span className="project__index" aria-hidden="true">P/{String(PROJECTS.indexOf(p) + 1).padStart(2, "0")}</span>
               </div>
               <div className="project__body">
                 <p className="project__cat">
-                  {CATEGORY_LABEL[p.category]}
+                  <span>{CATEGORY_LABEL[p.category]}</span>
                   {p.status ? <span className="pill">{p.status}</span> : null}
                 </p>
                 <h3 className="project__title">{p.title}</h3>
@@ -181,7 +184,7 @@ export default function Projects() {
                 </ul>
                 <div className="project__foot">
                   <span className="link-more">
-                    Learn more <Icon name="chevronRight" size={14} stroke={2.2} />
+                    Case details <Icon name="arrowUpRight" size={14} stroke={2} />
                   </span>
                   <span className="project__stores">
                     {firstPerStore(p.links).map((l) => (
@@ -195,9 +198,9 @@ export default function Projects() {
         </div>
 
         <Reveal as="h3" className="subhead">More projects</Reveal>
-        <div className="minis">
+        <ul className="minis">
           {OTHER_PROJECTS.map((p, i) => (
-            <Reveal key={p.title} className="mini card" delay={i * 80}>
+            <Reveal as="li" key={p.title} className="mini" delay={i * 80}>
               <div className="mini__top">
                 <h4>{p.title}</h4>
                 {p.status ? <span className="pill">{p.status}</span> : null}
@@ -206,7 +209,7 @@ export default function Projects() {
               {p.links?.map((l) => <StoreLink key={l.url} link={l} compact />)}
             </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
 
       {open ? <ProjectSheet project={open} onClose={() => setOpenId(null)} /> : null}

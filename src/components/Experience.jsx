@@ -10,6 +10,7 @@ export default function Experience() {
     <section className="section section--alt" id="experience">
       <div className="container">
         <SectionHeader
+          index="02"
           eyebrow="Experience"
           title="Where I've shipped."
           lead="Three teams across Saudi Arabia and Egypt, from fintech and POS to enterprise ERP and API gateways."
@@ -21,29 +22,25 @@ export default function Experience() {
               <span className="timeline__dot" aria-hidden="true" />
               <Reveal className="timeline__when" delay={40}>
                 <span className="timeline__dates">
-                  {job.start} – {job.end}
+                  {job.start} — {job.end}
                 </span>
                 <span className="timeline__where">
                   <Icon name="pin" size={14} /> {job.location}
                 </span>
+                {job.current ? <span className="pill pill--live">Now</span> : null}
               </Reveal>
 
-              <Reveal className="job card" delay={100 + i * 20}>
-                <div className="job__head">
-                  <div>
-                    <h3 className="job__role">{job.role}</h3>
-                    <p className="job__company">
-                      {job.companyUrl ? (
-                        <a href={job.companyUrl} target="_blank" rel="noopener noreferrer">
-                          {job.company} <Icon name="arrowUpRight" size={14} />
-                        </a>
-                      ) : (
-                        job.company
-                      )}
-                    </p>
-                  </div>
-                  {job.current ? <span className="pill pill--live">Now</span> : null}
-                </div>
+              <Reveal className="job" delay={100 + i * 20}>
+                <h3 className="job__role">{job.role}</h3>
+                <p className="job__company">
+                  {job.companyUrl ? (
+                    <a href={job.companyUrl} target="_blank" rel="noopener noreferrer">
+                      {job.company} <Icon name="arrowUpRight" size={14} />
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </p>
                 <ul className="job__bullets">
                   {job.bullets.map((b) => (
                     <li key={b}>{b}</li>
