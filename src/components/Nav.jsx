@@ -11,9 +11,15 @@ export default function Nav() {
   const [theme, toggleTheme] = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      // the avatar takes over once the hero portrait has slid under the bar
+      const portrait = document.querySelector(".hero__portrait");
+      setPastHero(portrait ? portrait.getBoundingClientRect().bottom < 64 : window.scrollY > window.innerHeight * 0.5);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -33,10 +39,12 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`nav ${scrolled ? "is-scrolled" : ""} ${pastHero ? "show-avatar" : ""} ${open ? "is-open" : ""}`}>
       <div className="nav__bar container">
         <a className="nav__brand" href="#top" onClick={() => setOpen(false)} aria-label={`${PROFILE.name}, back to top`}>
-          <span className="nav__mono" aria-hidden="true">ME</span>
+          <span className="nav__avatar" aria-hidden="true">
+            <img src={asset(PROFILE.photo)} alt="" width="36" height="36" decoding="async" />
+          </span>
           <span className="nav__name">{PROFILE.name}</span>
         </a>
 

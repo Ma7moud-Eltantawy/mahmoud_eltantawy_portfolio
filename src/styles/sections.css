@@ -40,18 +40,34 @@
   letter-spacing: -0.01em;
 }
 
-.nav__mono {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-sm);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
+/* the avatar slides in once the hero portrait has scrolled away */
+.nav__avatar {
+  display: block;
+  width: 0;
+  height: 36px;
+  margin-right: -12px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.6);
+  box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--accent);
+  transition: width var(--dur) var(--ease-out), margin var(--dur) var(--ease-out), opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease-spring);
+}
+
+.nav__avatar img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.nav.show-avatar .nav__avatar,
+.nav.is-open .nav__avatar {
+  width: 36px;
+  margin-right: 0;
+  opacity: 1;
+  transform: none;
 }
 
 .nav__name {
@@ -263,8 +279,9 @@
   width: min(900px, 90vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--accent-soft), transparent);
-  filter: blur(20px);
+  background: radial-gradient(closest-side at 40% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(closest-side at 65% 65%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%);
+  filter: blur(30px);
   pointer-events: none;
 }
 
@@ -630,7 +647,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
   opacity: 0;
   transition: opacity var(--dur) var(--ease);
 }
@@ -1097,7 +1114,8 @@
   gap: 32px;
   padding: clamp(24px, 3.6vw, 48px);
   border-color: var(--separator);
-  background: linear-gradient(135deg, var(--accent-soft), transparent 55%), var(--surface);
+  background: radial-gradient(120% 120% at 0% 0%, var(--accent-soft), transparent 55%),
+    radial-gradient(80% 80% at 100% 100%, color-mix(in srgb, var(--accent-2) 8%, transparent), transparent 60%), var(--surface);
 }
 
 .spec__intro {
@@ -1321,6 +1339,13 @@
 .contact__inner {
   display: grid;
   gap: 24px;
+}
+
+.contact__title .accent {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .contact__title {

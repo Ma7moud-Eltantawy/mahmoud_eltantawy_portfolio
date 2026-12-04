@@ -5,7 +5,8 @@
    a dark-first, technical portfolio.
 
    · Dark is the base. Light is opt-in via [data-theme="light"].
-   · One signal accent (lime) on neutral zinc canvases.
+   · Midnight-blue canvases, one signal blue (a nod to Flutter)
+     with a teal support for glow and gradients.
    · Space Grotesk for display, Inter for reading, JetBrains Mono
      for labels, indexes and metadata.
    · Hairline borders and grid structure instead of soft shadows.
@@ -13,46 +14,47 @@
 
 :root {
   /* — Color · canvas — */
-  --bg: #09090b;
-  --bg-alt: #0e0e11;
-  --surface: #121215;
-  --surface-raised: #17171b;
-  --surface-sunken: #0c0c0e;
-  --stage: #121215;
-  --stage-2: #17171b;
+  --bg: #06080d;
+  --bg-alt: #0a0e15;
+  --surface: #0e131c;
+  --surface-raised: #131a26;
+  --surface-sunken: #080b11;
+  --stage: #0e131c;
+  --stage-2: #131a26;
 
   /* — Color · labels (all ≥ 4.5:1 on --bg) — */
-  --label: #f4f4f5;
-  --label-2: #a1a1aa;
-  --label-3: #8a8a94;
-  --label-on-stage: #f4f4f5;
-  --label-on-stage-2: #a1a1aa;
+  --label: #edf1f7;
+  --label-2: #9aa5b5;
+  --label-3: #7f8a9b;
+  --label-on-stage: #edf1f7;
+  --label-on-stage-2: #9aa5b5;
 
   /* — Color · fills & lines — */
-  --fill: rgba(255, 255, 255, 0.04);
-  --fill-2: rgba(255, 255, 255, 0.08);
-  --separator: rgba(255, 255, 255, 0.12);
-  --hairline: rgba(255, 255, 255, 0.08);
-  --grid-line: rgba(255, 255, 255, 0.045);
+  --fill: rgba(160, 190, 255, 0.045);
+  --fill-2: rgba(160, 190, 255, 0.09);
+  --separator: rgba(170, 195, 255, 0.15);
+  --hairline: rgba(170, 195, 255, 0.085);
+  --grid-line: rgba(120, 160, 255, 0.055);
 
   /* — Color · accent — */
-  --accent: #c6f24e;
-  --accent-hover: #d4f86f;
-  --accent-press: #b5e036;
-  --on-accent: #0a0a0b;
-  --link: #c6f24e;
-  --accent-soft: rgba(198, 242, 78, 0.12);
-  --accent-line: rgba(198, 242, 78, 0.45);
-  --green: #4ade80;
-  --live: #4ade80;
+  --accent: #4da3ff;
+  --accent-hover: #6fb6ff;
+  --accent-press: #2f8cf0;
+  --on-accent: #03101f;
+  --link: #6fb6ff;
+  --accent-soft: rgba(77, 163, 255, 0.12);
+  --accent-2: #2dd4bf;
+  --accent-line: rgba(77, 163, 255, 0.45);
+  --green: #34d399;
+  --live: #34d399;
 
   /* — Gradients (kept for components that still reference them) — */
-  --grad-brand: linear-gradient(92deg, #c6f24e 0%, #7ee8c3 100%);
+  --grad-brand: linear-gradient(92deg, #4da3ff 0%, #2dd4bf 100%);
   --grad-brand-dark: var(--grad-brand);
 
   /* — Chrome — */
-  --nav-bg: rgba(9, 9, 11, 0.72);
-  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-bg: rgba(6, 8, 13, 0.72);
+  --nav-border: rgba(170, 195, 255, 0.09);
   --modal-scrim: rgba(0, 0, 0, 0.72);
 
   /* — Depth (borders do most of the work) — */
@@ -109,35 +111,36 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #fafaf9;
-  --bg-alt: #f3f3f1;
+  --bg: #f6f8fb;
+  --bg-alt: #eef2f7;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #f3f3f1;
-  --stage: #0e0e11;
-  --stage-2: #17171b;
+  --surface-sunken: #eef2f7;
+  --stage: #0e131c;
+  --stage-2: #131a26;
 
-  --label: #0a0a0b;
-  --label-2: #52525b;
-  --label-3: #63636d;
+  --label: #0b1220;
+  --label-2: #475467;
+  --label-3: #5b6678;
 
-  --fill: rgba(0, 0, 0, 0.035);
-  --fill-2: rgba(0, 0, 0, 0.07);
-  --separator: rgba(0, 0, 0, 0.14);
-  --hairline: rgba(0, 0, 0, 0.09);
-  --grid-line: rgba(0, 0, 0, 0.05);
+  --fill: rgba(15, 40, 90, 0.035);
+  --fill-2: rgba(15, 40, 90, 0.07);
+  --separator: rgba(15, 30, 60, 0.14);
+  --hairline: rgba(15, 30, 60, 0.09);
+  --grid-line: rgba(15, 40, 90, 0.05);
 
-  --accent: #3f6212;
-  --accent-hover: #4d7c0f;
-  --accent-press: #365314;
+  --accent: #0b63e5;
+  --accent-hover: #0a56c7;
+  --accent-press: #084aad;
   --on-accent: #ffffff;
-  --link: #3f6212;
-  --accent-soft: rgba(63, 98, 18, 0.09);
-  --accent-line: rgba(63, 98, 18, 0.4);
-  --live: #16a34a;
-  --grad-brand: linear-gradient(92deg, #3f6212 0%, #0f766e 100%);
+  --link: #0b5bd3;
+  --accent-soft: rgba(11, 99, 229, 0.08);
+  --accent-2: #0d9488;
+  --accent-line: rgba(11, 99, 229, 0.35);
+  --live: #059669;
+  --grad-brand: linear-gradient(92deg, #0b63e5 0%, #0d9488 100%);
 
-  --nav-bg: rgba(250, 250, 249, 0.78);
+  --nav-bg: rgba(246, 248, 251, 0.8);
   --nav-border: rgba(0, 0, 0, 0.08);
   --modal-scrim: rgba(10, 10, 11, 0.45);
 
