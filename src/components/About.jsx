@@ -35,7 +35,7 @@ function Counter({ value, prefix = "", suffix = "" }) {
   );
 }
 
-/* Apple-style statement: words light up as the paragraph scrolls through the viewport. */
+/* Statement: words light up as the paragraph scrolls through the viewport. */
 function ScrollStatement({ text }) {
   const ref = useScrollProgress("--p", { start: 0.85, end: 0.2 });
   const words = text.split(" ");
@@ -54,30 +54,40 @@ export default function About() {
   return (
     <section className="section" id="about">
       <div className="container">
-        <Reveal as="p" className="eyebrow">About</Reveal>
-        <ScrollStatement text={LEAD} />
-        <Reveal as="p" className="summary-rest">{REST}</Reveal>
+        <div className="about">
+          <Reveal as="p" className="eyebrow about__label">
+            <span className="idx">01</span>About
+          </Reveal>
+          <div className="about__body">
+            <ScrollStatement text={LEAD} />
+            <Reveal as="p" className="summary-rest">{REST}</Reveal>
+          </div>
+        </div>
 
-        <div className="stats">
+        <dl className="stats">
           {STATS.map((s, i) => (
-            <Reveal key={s.label} className="stat card" delay={i * 80}>
-              <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
-              <span className="stat__label">{s.label}</span>
+            <Reveal key={s.label} className="stat" delay={i * 80}>
+              <dt className="stat__label">{s.label}</dt>
+              <dd>
+                <Counter value={s.value} prefix={s.prefix} suffix={s.suffix} />
+              </dd>
             </Reveal>
           ))}
-        </div>
+        </dl>
 
         <div className="pillars">
           {PILLARS.map((p, i) => (
-            <Reveal key={p.key} className={`pillar pillar--${p.key}`} delay={i * 100}>
-              <div className="pillar__glow" aria-hidden="true" />
-              <span className="pillar__icon">
-                <Icon name={p.key === "mobile" ? "phone" : "gateway"} size={26} />
-              </span>
+            <Reveal key={p.key} className={`pillar card pillar--${p.key}`} delay={i * 100}>
+              <div className="pillar__top">
+                <span className="pillar__icon">
+                  <Icon name={p.key === "mobile" ? "phone" : "gateway"} size={22} />
+                </span>
+                <span className="pillar__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              </div>
               <p className="pillar__eyebrow">{p.eyebrow}</p>
               <h3 className="pillar__title">{p.title}</h3>
               <p className="pillar__body">{p.body}</p>
-              <ul className="chips chips--dark">
+              <ul className="chips">
                 {p.chips.map((c) => (
                   <li key={c}>{c}</li>
                 ))}

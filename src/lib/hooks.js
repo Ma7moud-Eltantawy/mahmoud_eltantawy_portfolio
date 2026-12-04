@@ -90,15 +90,14 @@ export function useScrollSpy(ids) {
 
 export function useTheme() {
   const [theme, setTheme] = useState(() => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr) return attr;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    // dark is the default appearance; light is an explicit choice
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
   });
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#000000" : "#ffffff");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#09090b" : "#fafaf9");
     try {
       localStorage.setItem("theme", next);
     } catch {

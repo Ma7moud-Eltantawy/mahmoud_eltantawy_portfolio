@@ -15,10 +15,15 @@ export default function Reveal({ as: Tag = "div", delay = 0, className = "", sty
   );
 }
 
-export function SectionHeader({ eyebrow, title, lead, align = "left" }) {
+export function SectionHeader({ index, eyebrow, title, lead, align = "left" }) {
   return (
     <header className={`section-head section-head--${align}`}>
-      {eyebrow ? <Reveal as="p" className="eyebrow">{eyebrow}</Reveal> : null}
+      {eyebrow ? (
+        <Reveal as="p" className="eyebrow">
+          {index ? <span className="idx">{index}</span> : null}
+          {eyebrow}
+        </Reveal>
+      ) : null}
       <Reveal as="h2" className="section-title" delay={60}>{title}</Reveal>
       {lead ? <Reveal as="p" className="section-lead" delay={120}>{lead}</Reveal> : null}
     </header>
