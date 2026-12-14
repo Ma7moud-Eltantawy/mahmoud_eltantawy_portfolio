@@ -41,6 +41,7 @@ export default function Experience() {
                     job.company
                   )}
                 </p>
+                {job.note ? <p className="job__note">{job.note}</p> : null}
                 <ul className="job__bullets">
                   {job.bullets.map((b) => (
                     <li key={b}>{b}</li>

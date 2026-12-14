@@ -87,7 +87,6 @@ export const STRINGS = {
       role: `${PROFILE.current.role} at ${PROFILE.current.company}`,
       location: PROFILE.location,
       summary: null, // English uses the CV summary as written
-      stats: ["Years of experience", "Live apps on Google Play & App Store", "Projects"],
     },
     date: (d) => d,
     place: (p) => p,
@@ -125,7 +124,7 @@ export const STRINGS = {
       ][v % 3],
       bye: () => "Thanks for stopping by. Feel free to reach out to Mahmoud anytime.",
       current: ({ company, role, start }) => `He's currently a ${role} at ${company}, since ${start}.`,
-      years: ({ years, count }) => `He has nearly ${years} years of professional experience, across ${count} teams in Saudi Arabia and Egypt:`,
+      years: () => "Here is Mahmoud’s documented work history in Saudi Arabia and Egypt:",
       company: ({ company, role, start, end, current }) =>
         current ? `At ${company} (since ${start}), he works as ${role}.` : `At ${company} (${start} – ${end}), he worked as ${role}.`,
       skillGroup: ({ group }) => `Here's his full ${group} toolkit.`,
@@ -213,8 +212,7 @@ export const STRINGS = {
       role: `مهندس برمجيات في ${PROFILE.current.company}`,
       location: "الخبر، المنطقة الشرقية، المملكة العربية السعودية",
       summary:
-        "مطوّر Flutter ومهندس برمجيات بخبرة احترافية تقارب 4 سنوات في بناء تطبيقات موبايل للإنتاج بـ Flutter و Dart، منها نظام ERP متعدد المستأجرين، ونظام نقاط بيع للمطاعم، وتطبيقات موارد بشرية ومدفوعات منشورة على Google Play و App Store. ويعمل أيضًا على إدارة بوابات API باستخدام Apache APISIX و Keycloak.",
-      stats: ["سنوات خبرة", "تطبيقات على Google Play و App Store", "مشاريع"],
+        "مهندس برمجيات يطوّر تطبيقات Flutter متعددة المنصات ويربط الخدمات الخلفية عبر بوابات API. تشمل خبرته أنظمة ERP والتجارة الإلكترونية متعددة المستأجرين والمزامنة دون اتصال والتوجيه والمصادقة باستخدام Apache APISIX وKeycloak.",
     },
     skillGroups: {
       mobile: "تطوير الموبايل",
@@ -270,7 +268,7 @@ export const STRINGS = {
       ][v % 3],
       bye: () => "شكرًا لزيارتك. يمكنك التواصل مع محمود في أي وقت.",
       current: ({ company, role, start }) => `يعمل محمود حاليًا بمسمى ${role} في ${company} منذ ${start}.`,
-      years: ({ years, count }) => `لدى محمود خبرة احترافية تقارب ${years} سنوات، مع ${count} فرق عمل في السعودية ومصر:`,
+      years: () => "ده تاريخ شغل محمود في السعودية ومصر:",
       company: ({ company, role, start, end, current }) =>
         current ? `في ${company} (منذ ${start}) يعمل بمسمى ${role}.` : `في ${company} (${start} – ${end}) عمل بمسمى ${role}.`,
       skillGroup: ({ group }) => `إليك أدواته كاملة في مجال ${group}.`,

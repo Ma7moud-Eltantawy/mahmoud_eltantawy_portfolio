@@ -4,6 +4,12 @@ import { asset } from "../lib/hooks";
 import Reveal, { SectionHeader } from "./Reveal";
 import Icon from "./Icon";
 
+const featured = ["qiyasi", "ecommerce", "ezee-erp"];
+const orderedProjects = [
+  ...featured.map((id) => PROJECTS.find((project) => project.id === id)),
+  ...PROJECTS.filter((project) => !featured.includes(project.id)),
+];
+
 const CATEGORY_LABEL = Object.fromEntries(PROJECT_FILTERS.map((f) => [f.key, f.label]));
 const COUNTS = Object.fromEntries(
   PROJECT_FILTERS.map((f) => [f.key, f.key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f.key).length])
@@ -99,6 +105,13 @@ function ProjectSheet({ project, onClose }) {
               <Icon name="briefcase" size={16} /> Role: {project.role}
             </p>
           ) : null}
+          {project.caseStudy?.map(([heading, body]) => (
+            <section className="case-study__section" key={heading}>
+              <h4>{heading}</h4>
+              <p>{body}</p>
+            </section>
+          ))}
+          {project.caseStudy ? <h4 className="modal__label">Engineering contributions</h4> : null}
           <ul className="job__bullets">
             {project.bullets.map((b) => (
               <li key={b}>{b}</li>
@@ -133,7 +146,7 @@ function ProjectSheet({ project, onClose }) {
 export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [openId, setOpenId] = useState(null);
-  const visible = PROJECTS.filter((p) => filter === "all" || p.category === filter);
+  const visible = orderedProjects.filter((p) => filter === "all" || p.category === filter);
   const open = PROJECTS.find((p) => p.id === openId);
 
   return (
@@ -167,7 +180,6 @@ export default function Projects() {
               <button type="button" className="project__hit" onClick={() => setOpenId(p.id)} aria-label={`Learn more about ${p.title}`} />
               <div className="project__media">
                 <img src={asset(p.image)} alt="" loading="lazy" decoding="async" width="1200" height="750" />
-                <span className="project__index" aria-hidden="true">P/{String(PROJECTS.indexOf(p) + 1).padStart(2, "0")}</span>
               </div>
               <div className="project__body">
                 <p className="project__cat">
@@ -184,7 +196,7 @@ export default function Projects() {
                 </ul>
                 <div className="project__foot">
                   <span className="link-more">
-                    Case details <Icon name="arrowUpRight" size={14} stroke={2} />
+                    {p.caseStudy ? "Read case study" : "View project"} <Icon name="arrowUpRight" size={14} stroke={2} />
                   </span>
                   <span className="project__stores">
                     {firstPerStore(p.links).map((l) => (

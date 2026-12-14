@@ -1,6 +1,6 @@
 # Mahmoud Eltantawy · Portfolio
 
-Personal portfolio of Mahmoud Eltantawy, Software Engineer (Flutter · API Gateway · System Integration & Design).
+Personal portfolio of Mahmoud Eltantawy, Software Engineer | Flutter Mobile Developer | API Gateway & System Integration Engineer.
 
 **Live:** https://ma7moud-eltantawy.github.io/mahmoud_eltantawy_portfolio/
 

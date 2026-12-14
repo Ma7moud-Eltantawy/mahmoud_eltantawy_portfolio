@@ -7,7 +7,6 @@ import {
   PROJECTS,
   SKILLS,
   SPECIALIZATION,
-  STATS,
   SUMMARY,
 } from "../data/cv";
 import { asset } from "../lib/hooks";
@@ -33,7 +32,6 @@ const categoryLabel = (key, t) => t.categories?.[key] || PROJECT_FILTERS.find((f
 /* — Blocks — */
 
 function ProfileBlock({ t }) {
-  const stats = [STATS[0], STATS[1], STATS[2]];
   return (
     <div className="a-card a-profile">
       <div className="a-profile__head">
@@ -44,17 +42,6 @@ function ProfileBlock({ t }) {
         </div>
       </div>
       <p className="a-profile__summary" dir="auto">{t.profile.summary || LEAD}</p>
-      <dl className="a-stats">
-        {stats.map((s, i) => (
-          <div key={s.label}>
-            <dt>{t.profile.stats[i]}</dt>
-            <dd>
-              {s.prefix}
-              {s.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
       <p className="a-meta">
         <Icon name="pin" size={14} /> {t.profile.location}
       </p>
@@ -428,7 +415,6 @@ function textData(reply, t) {
     const job = EXPERIENCE[d.index] || {};
     return { company: job.company, role: job.role, start: t.date(job.start || ""), end: t.date(job.end || ""), current: job.current };
   }
-  if (reply.key === "years") return { years: STATS[0].value, count: EXPERIENCE.length };
   if (reply.key === "skillGroup") return { group: groupTitle(d.group, t) };
   if (reply.key === "term") return { def: GLOSSARY[d.key]?.[t.code] || GLOSSARY[d.key]?.en, ids: d.ids || [] };
   return d;

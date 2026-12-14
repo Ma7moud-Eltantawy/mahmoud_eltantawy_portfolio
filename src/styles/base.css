@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 /* ============================================================
    BASE: reset, typography, layout primitives and shared
    components (buttons, chips, pills, cards, modal, reveals).

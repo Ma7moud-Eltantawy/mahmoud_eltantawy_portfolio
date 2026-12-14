@@ -546,11 +546,6 @@
   letter-spacing: var(--tracking-tight);
 }
 
-.statement span {
-  opacity: clamp(0.2, calc((var(--p, 0) * (var(--n) + 8) - var(--i)) / 8), 1);
-  transition: opacity 0.12s linear;
-}
-
 .summary-rest {
   max-width: 720px;
   margin-top: 32px;
@@ -1503,4 +1498,34 @@ a.channel:hover {
   border-top: 1px solid var(--hairline);
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
+}
+
+.hero__availability {
+  margin-top: 12px;
+  color: var(--label-2);
+}
+
+.case-study__section {
+  margin-block: 20px;
+}
+
+.case-study__section p,
+.job__note {
+  color: var(--label-2);
+}
+
+@media (max-width: 959px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 24px);
+  }
+
+  .hero__name,
+  .hero__tagline,
+  .hero__ctas {
+    margin-top: 18px;
+  }
+
+  .hero__ctas {
+    gap: 8px;
+  }
 }

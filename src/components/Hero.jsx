@@ -1,4 +1,4 @@
-import { PROFILE, STATS } from "../data/cv";
+import { PROFILE } from "../data/cv";
 import { asset, useScrollProgress } from "../lib/hooks";
 import Icon from "./Icon";
 
@@ -8,7 +8,6 @@ const STACK = ["Flutter", "Dart", "Apache APISIX", "Keycloak", "BLoC", "Clean Ar
 const SPEC = [
   { k: "based", v: "Al Khobar, KSA" },
   { k: "focus", v: "Flutter · API Gateway" },
-  { k: "exp", v: `${STATS[0].prefix || ""}${STATS[0].value} yrs · ${STATS[1].value} live apps` },
   { k: "speaks", v: PROFILE.languages.join(" / ") },
 ];
 
@@ -27,7 +26,7 @@ export default function Hero() {
           <p className="hero__status intro" style={{ "--delay": "0ms" }}>
             <span className="live-dot" aria-hidden="true" />
             <span>
-              {PROFILE.current.role} @ <strong>{PROFILE.current.company}</strong>
+              {PROFILE.location}
             </span>
           </p>
 
@@ -36,24 +35,15 @@ export default function Hero() {
             <span className="hero__name-2">{rest.join(" ")}</span>
           </h1>
 
-          <p className="hero__tagline intro" style={{ "--delay": "160ms" }}>
-            I build <span className="accent">Flutter apps</span> that ship to production and the{" "}
-            <span className="accent">API gateways</span> that keep them secure. Engineered end&nbsp;to&nbsp;end.
-          </p>
-
-          <ul className="hero__titles intro" style={{ "--delay": "240ms" }} aria-label="Roles">
-            {PROFILE.titles.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+          <p className="hero__tagline intro" style={{ "--delay": "160ms" }}>{PROFILE.titles}</p>
+          <p className="hero__availability">{PROFILE.availability}</p>
 
           <div className="hero__ctas intro" style={{ "--delay": "320ms" }}>
-            <a className="btn btn--primary btn--lg" href="#projects">
-              View my work <Icon name="arrowUpRight" size={18} className="icon--nudge" />
-            </a>
-            <a className="btn btn--ghost btn--lg" href={asset(PROFILE.cv)} download>
+            <a className="btn btn--primary" href={asset(PROFILE.cv)} download>
               <Icon name="download" size={18} /> Download CV
             </a>
+            <a className="btn btn--ghost" href={PROFILE.linkedin}>LinkedIn</a>
+            <a className="btn btn--ghost" href={`mailto:${PROFILE.email}`}>Email</a>
           </div>
         </div>
 
@@ -61,9 +51,6 @@ export default function Hero() {
           <div className="hero__portrait ticks">
             <img src={asset(PROFILE.photo)} alt={`Portrait of ${PROFILE.name}`} width="400" height="400" fetchpriority="high" />
             <span className="hero__shade" aria-hidden="true" />
-            <span className="hero__tag">
-              <span className="live-dot" aria-hidden="true" /> Open to roles
-            </span>
           </div>
           <dl className="hero__spec">
             {SPEC.map((s) => (

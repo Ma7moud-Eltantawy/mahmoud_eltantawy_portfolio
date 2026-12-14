@@ -7,13 +7,14 @@ export const PROFILE = {
   name: "Mahmoud Eltantawy",
   firstName: "Mahmoud",
   headline: "Software Engineer",
-  titles: ["Software Engineer", "Flutter Mobile Developer", "API Gateway Engineer", "System Integration & Design"],
-  location: "Al Khobar, Eastern Province, Saudi Arabia",
+  titles: "Software Engineer | Flutter Mobile Developer | API Gateway & System Integration Engineer",
+  location: "Al Khobar, Saudi Arabia",
+  availability: "Open to Flutter, API Gateway and System Integration roles",
   phone: "+966 57 582 0045",
   phoneHref: "tel:+966575820045",
   email: "mahmoudeltantawy2019@gmail.com",
-  linkedin: "https://linkedin.com/in/mahmoud-eltantawy-7b26321b1",
-  linkedinLabel: "linkedin.com/in/mahmoud-eltantawy-7b26321b1",
+  linkedin: "https://www.linkedin.com/in/mahmoud-eltantawy-dev/",
+  linkedinLabel: "linkedin.com/in/mahmoud-eltantawy-dev/",
   github: "https://github.com/ma7moud-eltantawy",
   githubLabel: "github.com/ma7moud-eltantawy",
   portfolio: "https://ma7moud-eltantawy.github.io/mahmoud_eltantawy_portfolio/",
@@ -24,14 +25,7 @@ export const PROFILE = {
 };
 
 export const SUMMARY =
-  "Flutter Developer and Software Engineer with nearly 4 years of professional experience building production mobile apps with Flutter and Dart, including multi-tenant ERP, restaurant POS, HR, and fintech payment apps published on Google Play and the App Store. Experienced in Clean Architecture, BLoC/GetX state management, offline-first sync, REST API and WebSocket integration, and app releases with Shorebird, Fastlane, and GitHub Actions. Also works on API Gateway management with Apache APISIX and Keycloak (API routing, authentication and authorization, API security), and completed the University of Minnesota Software Development Lifecycle (SDLC) Specialization.";
-
-export const STATS = [
-  { value: 4, prefix: "~", suffix: " yrs", label: "Professional Flutter & software engineering experience" },
-  { value: 6, suffix: "", label: "Production apps live on Google Play & App Store" },
-  { value: 11, suffix: "", label: "Projects across ERP, POS, fintech, HR & gateways" },
-  { value: 11, suffix: "", label: "Certifications, incl. a University of Minnesota specialization" },
-];
+  "I build cross-platform Flutter apps and integrate backend services through API gateways. My work spans multi-tenant ERP and commerce, offline-first mobile workflows, and centralized routing and authentication using Apache APISIX and Keycloak.";
 
 export const PILLARS = [
   {
@@ -52,54 +46,20 @@ export const PILLARS = [
 
 export const SKILLS = [
   {
-    key: "mobile",
-    icon: "phone",
-    title: "Mobile Development",
-    wide: true,
-    items: ["Flutter", "Dart", "Cross-Platform Development (Android, iOS)", "State Management (BLoC, GetX, Provider)", "Firebase", "Firebase Cloud Messaging", "Google Maps", "Localization (Arabic/English)", "Performance Optimization"],
+    key: "mobile", icon: "phone", title: "Mobile Development", wide: true,
+    items: ["Flutter", "Dart", "Clean Architecture", "BLoC", "GetX", "Offline Sync", "Android", "iOS"],
   },
   {
-    key: "gateway",
-    icon: "gateway",
-    title: "API Gateway & API Management",
-    wide: true,
-    items: ["Apache APISIX", "API Gateway", "Keycloak", "Identity and Access Management (IAM)", "API Routing", "Request/Response Transformation", "Authentication & Authorization", "API Security", "Rate Limiting", "CORS", "Load Balancing", "Observability & Logging"],
+    key: "gateway", icon: "gateway", title: "API Gateway", wide: true,
+    items: ["Apache APISIX", "Keycloak", "API Gateway", "API Routing", "Request Transformation", "OIDC", "Rate Limiting", "CORS"],
   },
   {
-    key: "integration",
-    icon: "link",
-    title: "Integration",
-    items: ["API Integration", "REST APIs (RESTful)", "Microservices Integration", "WebSockets", "Real-Time Communication", "Node.js", "Express.js"],
+    key: "integration", icon: "link", title: "System Integration",
+    items: ["System Integration", "REST APIs", "Microservices", "WebSockets", "Swagger/OpenAPI", "Multi-Tenant Applications"],
   },
   {
-    key: "design",
-    icon: "blueprint",
-    title: "Software Engineering & Design",
-    items: ["Software Development Lifecycle (SDLC)", "System Analysis", "System Design", "Requirements Analysis", "Architecture Diagrams", "Technical Documentation", "Clean Architecture", "SOLID Principles", "OOP", "Multi-Tenant Applications", "Agile", "Lean"],
-  },
-  {
-    key: "qa",
-    icon: "check",
-    title: "Software Testing & QA",
-    items: ["Software Testing", "API Testing", "Functional Testing", "Integration Testing", "Regression Testing", "Postman", "Swagger/OpenAPI", "Jira"],
-  },
-  {
-    key: "db",
-    icon: "database",
-    title: "Databases",
-    items: ["SQL Server", "SQL", "Supabase", "Firebase Realtime Database", "Cloud Firestore"],
-  },
-  {
-    key: "devops",
-    icon: "infinity",
-    title: "DevOps & Tools",
-    items: ["CI/CD", "GitHub Actions", "Fastlane", "Shorebird", "Git", "GitHub"],
-  },
-  {
-    key: "other",
-    icon: "spark",
-    title: "Other",
-    items: ["Java", "C++", "JavaScript", "Power BI", "DAX", "Data Modeling", "Business Analysis"],
+    key: "devops", icon: "infinity", title: "Delivery & Diagnostics",
+    items: ["GitHub Actions", "Fastlane", "Shorebird", "Postman", "Grafana", "Loki"],
   },
 ];
 
@@ -137,6 +97,7 @@ export const EXPERIENCE = [
   {
     role: "Flutter Developer",
     company: "Dar Alsaaed",
+    note: "Held concurrently with TebaLink during the overlapping months.",
     companyUrl: "https://www.darsaaed.com/",
     location: "Riyadh, Saudi Arabia",
     start: "Dec 2023",
@@ -156,8 +117,13 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     id: "qiyasi",
-    title: "Qiyasi",
-    subtitle: "API Gateway & Microservices Integration",
+    title: "Multi-Platform API Gateway",
+    subtitle: "From Direct Microservice Calls to a Single Entry Point",
+    caseStudy: [
+      ["The challenge", "Company platforms called microservices directly and synchronously. Clients needed to know individual service endpoints, while routing, authentication and API documentation were handled across integrations."],
+      ["The transformation", "Qiyasi was the company’s first gateway migration. I contributed to introducing a single entry point with Apache APISIX and Keycloak, then extending the same model to other company platforms."],
+      ["Impact", "Company platforms can use a shared entry point with common routing, identity checks and OpenAPI contracts. New platforms can follow the same onboarding model."],
+    ],
     category: "gateway",
     image: "imgs/proj_qiyasi.webp",
     tech: ["Apache APISIX", "Keycloak", "Microservices", "Swagger/OpenAPI"],
@@ -187,6 +153,11 @@ export const PROJECTS = [
     id: "ezee-erp",
     title: "Multi-Tenant ERP System",
     subtitle: "Ezee Manager Pro & Tebalink ERP",
+    caseStudy: [
+      ["The challenge", "Businesses needed a mobile ERP that kept their data separate and supported day-to-day work through unstable connectivity."],
+      ["Mobile implementation", "I contributed Flutter features for offline data synchronization, reporting, invoice calculations and PDF and receipt printing. The ERP supports isolated business environments with automatic synchronization."],
+      ["Impact", "Users can work online and offline in the mobile ERP. Tebalink ERP and Ezee Manager Pro are linked below."],
+    ],
     category: "mobile",
     image: "imgs/proj_ezee_erp.webp",
     tech: ["Flutter", "Dart", "Offline Sync", "PDF Generation"],
@@ -245,8 +216,13 @@ export const PROJECTS = [
   },
   {
     id: "ecommerce",
-    title: "E-commerce Multi-Tenant Platform",
-    subtitle: "White-label commerce apps",
+    title: "Multi-Tenant SaaS E-commerce",
+    subtitle: "One Mobile Platform, Customized per Client",
+    caseStudy: [
+      ["The challenge", "Each client needed a mobile storefront with its own identity and layout. Separate implementations would repeat shared commerce work."],
+      ["The transformation", "This was the company’s first SaaS model for mobile. I contributed to a shared Flutter foundation and implemented backend-driven customization on the mobile side. The client dashboard manages layout and settings alongside products, orders and payments."],
+      ["Impact", "The shared foundation supports client-specific storefronts. Jory Care is a published client app linked below."],
+    ],
     category: "mobile",
     image: "imgs/proj_ecommerce.webp",
     tech: ["Flutter", "Dart", "Payment Integration"],
@@ -324,9 +300,9 @@ export const CERTIFICATIONS = [
 export const EDUCATION = {
   degree: "Bachelor of Computer Science",
   grade: "Very Good",
-  school: "Misr Higher Institute for Engineering and Technology (MET)",
+  school: "Misr Higher Institute For Commerce & Computers",
   location: "Mansoura, Egypt",
-  years: "2018 – 2022",
+  years: "Oct 2018 – Jul 2022",
 };
 
 export const NAV = [
